@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SentimentIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="popup.css"/>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="logo">Sentiment<span>IQ</span></div>
+    <button class="settings-btn" id="settings-toggle" title="Settings">⚙️</button>
+  </header>
+
+  <!-- ── SETTINGS PANEL ── -->
+  <div id="settings-panel" class="hidden">
+    <label>HuggingFace API Key</label>
+    <div class="key-row">
+      <input type="password" id="api-key-input" placeholder="hf_..."/>
+      <button id="save-key-btn">Save</button>
+    </div>
+    <label style="margin-top:10px;">Model</label>
+    <select id="model-select">
+      <optgroup label="🆓 Free Models">
+        <option value="meta-llama/llama-3.3-70b-instruct:free">
+          Llama 3.3 70B (Free)
+        </option>
+        <option value="mistralai/mistral-7b-instruct:free">
+          Mistral 7B (Free)
+        </option>
+        <option value="deepseek/deepseek-r1:free">
+          DeepSeek R1 (Free)
+        </option>
+      </optgroup>
+      <optgroup label="💎 Paid Models">
+        <option value="anthropic/claude-sonnet-4-5">
+          Claude Sonnet 4.5
+        </option>
+        <option value="anthropic/claude-opus-4-7-fast">
+          Claude Opus 4.7 Fast
+        </option>
+      </optgroup>
+    </select>
+    <p class="hint">Free API key — get yours at huggingface.co</p>
+    <div id="key-status" class="hidden"></div>
+  </div>
+
+  <!-- ── VIEW: IDLE ── -->
+  <div id="view-idle" class="view active">
+    <div class="idle-icon">🧠</div>
+    <h2>Analyze This Page</h2>
+    <p>Scan all visible text — reviews, comments, posts — and get an instant sentiment breakdown.</p>
+    <div id="no-key-warning" class="warning hidden">
+      ⚠️ Please add your API key in settings first
+    </div>
+    <button class="btn-analyze" id="analyze-btn">Analyze Sentiment</button>
+  </div>
+
+  <!-- ── VIEW: LOADING ── -->
+  <div id="view-loading" class="view hidden">
+    <div class="spinner"></div>
+    <p class="loading-title">Analyzing page…</p>
+    <p class="loading-sub" id="loading-sub">Scraping text content</p>
+  </div>
+
+  <!-- ── VIEW: RESULTS ── -->
+  <div id="view-results" class="view hidden">
+
+    <!-- Overall badge -->
+    <div class="result-header">
+      <div class="badge" id="result-badge"></div>
+      <div class="confidence" id="result-confidence"></div>
+    </div>
+
+    <!-- Score bars -->
+    <div class="bars" id="result-bars"></div>
+
+    <!-- Emotion + summary -->
+    <div class="summary-box">
+      <div class="emotion" id="result-emotion"></div>
+      <p class="summary-text" id="result-summary"></p>
+    </div>
+
+    <!-- Highlight quotes -->
+    <div class="highlights" id="result-highlights"></div>
+
+    <!-- Meta info -->
+    <div class="meta" id="result-meta"></div>
+
+    <!-- Analyze again button -->
+    <button class="btn-again" id="analyze-again-btn">↺ Analyze Again</button>
+
+  </div>
+
+  <!-- ── VIEW: ERROR ── -->
+  <div id="view-error" class="view hidden">
+    <div class="error-icon">⚠️</div>
+    <p class="error-msg" id="error-msg"></p>
+    <button class="btn-again" id="error-back-btn">← Try Again</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

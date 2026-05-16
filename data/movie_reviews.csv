@@ -1,0 +1,91 @@
+review,sentiment,source
+"The performances were absolutely stunning and the story kept me hooked from start to finish.",positive,movie
+"A masterpiece of storytelling with breathtaking visuals and an unforgettable soundtrack.",positive,movie
+"I was moved to tears by the end. Brilliant direction and incredible acting throughout.",positive,movie
+"One of the best films I have seen in years. Every scene felt purposeful and powerful.",positive,movie
+"The chemistry between the leads was electric and the script was sharp and witty.",positive,movie
+"A triumph of cinema. Bold, beautiful and emotionally resonant in every way.",positive,movie
+"The plot twists kept me on the edge of my seat. I did not see any of that coming.",positive,movie
+"Exceptional world-building and character development made this an absolute joy to watch.",positive,movie
+"The director has crafted something truly special here. A film that stays with you long after.",positive,movie
+"Funny, heartfelt and visually gorgeous. This movie has everything you could want.",positive,movie
+"A beautifully written script elevated by career-best performances from the entire cast.",positive,movie
+"The pacing was perfect and every scene added something meaningful to the story.",positive,movie
+"Gripping from the very first frame to the very last. A genuinely outstanding film.",positive,movie
+"The emotional depth of this story is rare in modern cinema. I was completely captivated.",positive,movie
+"Stunning cinematography combined with a compelling narrative makes this unmissable.",positive,movie
+"The villain was terrifyingly real and the hero's arc was deeply satisfying to follow.",positive,movie
+"Sharp dialogue, a tight plot and superb acting. Everything clicked perfectly.",positive,movie
+"I laughed, I cried and I left the cinema feeling genuinely uplifted. Loved every moment.",positive,movie
+"A rare film that manages to be thrilling and emotionally intelligent at the same time.",positive,movie
+"The soundtrack alone is worth the price of admission. A remarkable cinematic experience.",positive,movie
+"This film completely exceeded my expectations. A genuinely moving and well-crafted story.",positive,movie
+"Every character felt real and the story treated the audience with intelligence and respect.",positive,movie
+"The action sequences were breathtaking but it was the quieter moments that truly shone.",positive,movie
+"A thoughtful and courageous film that tackles difficult themes with grace and honesty.",positive,movie
+"Incredible performances, a surprising story and visuals that will blow your mind.",positive,movie
+"One of those rare films where everything comes together perfectly. An absolute delight.",positive,movie
+"The story was original, the direction was bold and the result was simply magnificent.",positive,movie
+"A film bursting with energy, heart and genuine wit. I would watch it again immediately.",positive,movie
+"Deeply moving and expertly crafted. This is the kind of film that reminds you why cinema matters.",positive,movie
+"A perfect blend of suspense, emotion and humour. One of the standout films of the decade.",positive,movie
+"Complete waste of time. The plot made no sense and the acting was painfully wooden.",negative,movie
+"Boring from start to finish. I nearly fell asleep three times and did not care about anyone.",negative,movie
+"A total disappointment. The trailers were completely misleading about what this film actually is.",negative,movie
+"The worst movie I have seen this year. Lazy writing, poor direction and zero chemistry.",negative,movie
+"Absolutely dreadful. Two hours of my life I will never get back. Avoid at all costs.",negative,movie
+"The script was riddled with clichés and plot holes you could drive a truck through.",negative,movie
+"Terrible pacing made this feel three times longer than it actually was. Unbearable.",negative,movie
+"The special effects looked cheap and the story was completely incoherent and forgettable.",negative,movie
+"A mess from beginning to end. No clear direction, no emotional payoff, just pure frustration.",negative,movie
+"The characters were one-dimensional and their motivations made absolutely no sense at all.",negative,movie
+"I cannot believe how badly they managed to ruin such a promising concept. Deeply disappointing.",negative,movie
+"Painfully unfunny despite being marketed as a comedy. Not a single joke landed.",negative,movie
+"The dialogue was so bad I was embarrassed watching it. Cringe-worthy from start to finish.",negative,movie
+"A cynical cash grab with no soul, no originality and no reason to exist whatsoever.",negative,movie
+"The acting was so over the top it was distracting. Nobody felt believable for a single second.",negative,movie
+"Poorly edited, confusingly structured and ultimately a deeply unsatisfying experience.",negative,movie
+"The film had one interesting idea and then proceeded to do absolutely nothing with it.",negative,movie
+"A complete tonal disaster. It could not decide what kind of film it wanted to be.",negative,movie
+"The ending was so abrupt and unsatisfying that I felt genuinely cheated as an audience member.",negative,movie
+"Flat characters, a recycled plot and direction that felt completely on autopilot throughout.",negative,movie
+"Nothing in this film worked. The story, the performances, the pacing. All of it failed.",negative,movie
+"A joyless and tedious experience. I kept checking my watch every ten minutes.",negative,movie
+"Shockingly bad for such a big budget production. Every dollar wasted on screen.",negative,movie
+"The romance felt forced, the villain was cartoonish and the climax was deeply anticlimactic.",negative,movie
+"Loud, chaotic and utterly brainless. A film that mistakes noise for excitement.",negative,movie
+"The story collapsed completely in the third act and left every subplot unresolved.",negative,movie
+"A bloated, self-indulgent film that desperately needed someone to say no to the director.",negative,movie
+"Forgettable in every possible way. I had forgotten half of it before I even left the cinema.",negative,movie
+"The worst kind of sequel. It adds nothing and actively damages what made the original good.",negative,movie
+"An incoherent and exhausting film that managed to be both too long and too empty.",negative,movie
+"It was fine I guess. Not great not terrible just a perfectly average way to spend two hours.",neutral,movie
+"Some good moments but also some slow stretches. Overall a fairly middle of the road experience.",neutral,movie
+"The acting was solid and the story was decent enough but nothing really stood out.",neutral,movie
+"Worth watching once if you like the genre but I doubt I would ever revisit it.",neutral,movie
+"An okay film. Has its moments but also has some pretty significant flaws holding it back.",neutral,movie
+"The first half was engaging but the second half lost momentum and never quite recovered.",neutral,movie
+"A competent film that does what it sets out to do without ever really surprising you.",neutral,movie
+"Some impressive visuals but the story underneath them was fairly thin and predictable.",neutral,movie
+"The performances were good but the script did not give them much interesting to work with.",neutral,movie
+"A serviceable thriller that hits the expected beats without doing anything particularly fresh.",neutral,movie
+"I enjoyed parts of it but it is hard to recommend without significant reservations.",neutral,movie
+"Watchable but unremarkable. A film you will likely forget about within a week.",neutral,movie
+"It had a promising concept that was only partially executed. A bit of a mixed bag overall.",neutral,movie
+"The opening act was genuinely exciting but it could not sustain that energy all the way through.",neutral,movie
+"Decent enough entertainment if you go in with modest expectations and just switch off.",neutral,movie
+"An average entry in the genre. Neither the best nor the worst you will find.",neutral,movie
+"The chemistry between the leads was inconsistent and the plot had some notable gaps.",neutral,movie
+"A film of two halves. One quite good and one rather frustrating. They average out to okay.",neutral,movie
+"It has some genuinely funny scenes but they are separated by long stretches of nothing.",neutral,movie
+"Not bad but not particularly memorable either. A solid but unremarkable piece of filmmaking.",neutral,movie
+"There is a good film hidden somewhere in here but it never quite manages to find itself.",neutral,movie
+"Entertaining in the moment but the more you think about it the less it holds up.",neutral,movie
+"The direction was confident but the material itself was too familiar to really excite.",neutral,movie
+"A reasonably enjoyable watch that does not ask too much of you. Fine for a quiet evening.",neutral,movie
+"Some strong individual scenes but they never quite cohered into a satisfying whole.",neutral,movie
+"The ambition was admirable but the execution was only partially successful.",neutral,movie
+"Gets the job done without any fuss but also without any real spark or distinction.",neutral,movie
+"I can see what they were going for and I respect the attempt even if it did not fully work.",neutral,movie
+"A harmless and mildly entertaining film that will appeal to fans of the genre.",neutral,movie
+"Solid craft on display but ultimately too safe and predictable to leave a lasting impression.",neutral,movie

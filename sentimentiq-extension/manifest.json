@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "SentimentIQ",
+  "version": "1.0.0",
+  "description": "Analyze the sentiment of any page instantly — reviews, comments, posts. Powered by Claude AI.",
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "SentimentIQ — Analyze Page Sentiment"
+  },
+
+  "background": {
+    "service_worker": "src/background/background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+
+  "host_permissions": ["<all_urls>"],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "sentimentiq@extension",
+      "strict_min_version": "109.0"
+    }
+  }
+}

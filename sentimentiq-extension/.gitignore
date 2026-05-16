@@ -1,0 +1,36 @@
+.vscode/
+charts/
+model/*.pkl
+
+# ── Model files (too large for GitHub) ───────────────────
+model/*.pkl
+
+# ── Python cache ─────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ── Generated charts (auto-generated, no need to push) ───
+charts/
+
+# ── Environment ───────────────────────────────────────────
+.env
+venv/
+env/
+
+# ── VS Code ───────────────────────────────────────────────
+.vscode/
+
+# ── OS files ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── API Keys — NEVER commit ───────────────────────────────
+secrets.js
+config.local.js
+
+# ── Extension build ───────────────────────────────────────
+*.zip
+*.crx
+*.xpi

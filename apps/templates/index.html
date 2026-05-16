@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SentimentIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="logo">Sentiment<span>IQ</span></div>
+    <nav>
+      <button class="nav-btn active" onclick="showTab('analyze')">🔍 Analyze</button>
+      <button class="nav-btn" onclick="showTab('upload')">📂 Upload CSV</button>
+      <button class="nav-btn" onclick="showTab('search')">🎬 Search</button>
+    </nav>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <h1>Understand the <span>Emotion</span> Behind Every Review</h1>
+    <p>Powered by Machine Learning — Analyze sentiment in seconds</p>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════
+       TAB 1: ANALYZE SINGLE REVIEW
+  ════════════════════════════════════════════════════ -->
+  <section id="tab-analyze" class="tab active">
+    <div class="card">
+      <h2>🔍 Analyze a Review</h2>
+      <p class="subtitle">Type or paste any movie review and get instant sentiment analysis</p>
+      <textarea id="review-input" placeholder="e.g. This movie was absolutely incredible! The acting was superb..."></textarea>
+      <button class="btn-primary" onclick="analyzeReview()">Analyze Sentiment</button>
+
+      <div id="analyze-result" class="result-box hidden">
+        <div class="prediction-badge" id="prediction-label"></div>
+        <div class="prob-bars" id="prob-bars"></div>
+      </div>
+
+      <div id="analyze-error" class="error-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════
+       TAB 2: UPLOAD CSV
+  ════════════════════════════════════════════════════ -->
+  <section id="tab-upload" class="tab">
+    <div class="card">
+      <h2>📂 Upload a CSV Dataset</h2>
+      <p class="subtitle">Upload any CSV with a review/text column — we'll analyze all of them</p>
+
+      <div class="upload-area" onclick="document.getElementById('csv-file').click()">
+        <div class="upload-icon">📁</div>
+        <p>Click to upload your CSV file</p>
+        <span id="upload-filename">No file chosen</span>
+      </div>
+      <input type="file" id="csv-file" accept=".csv" style="display:none"
+             onchange="document.getElementById('upload-filename').textContent = this.files[0].name"/>
+
+      <button class="btn-primary" onclick="uploadCSV()">Analyze Dataset</button>
+
+      <div id="upload-result" class="hidden">
+        <div class="stats-grid" id="upload-stats"></div>
+        <div class="charts-row" id="upload-charts"></div>
+        <div class="table-wrap" id="upload-table"></div>
+      </div>
+
+      <div id="upload-error" class="error-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════
+       TAB 3: SEARCH
+  ════════════════════════════════════════════════════ -->
+  <section id="tab-search" class="tab">
+    <div class="card">
+      <h2>🎬 Search Within a Dataset</h2>
+      <p class="subtitle">Upload a CSV and search by movie name or keyword to analyze matching reviews</p>
+
+      <div class="upload-area" onclick="document.getElementById('search-file').click()">
+        <div class="upload-icon">📁</div>
+        <p>Click to upload your CSV file</p>
+        <span id="search-filename">No file chosen</span>
+      </div>
+      <input type="file" id="search-file" accept=".csv" style="display:none"
+             onchange="document.getElementById('search-filename').textContent = this.files[0].name"/>
+
+      <input type="text" id="search-keyword" class="search-input" placeholder="e.g. Inception, action, terrible..."/>
+      <button class="btn-primary" onclick="searchCSV()">Search & Analyze</button>
+
+      <div id="search-result" class="hidden">
+        <div class="stats-grid" id="search-stats"></div>
+        <div class="charts-row" id="search-charts"></div>
+        <div class="table-wrap" id="search-table"></div>
+      </div>
+
+      <div id="search-error" class="error-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>Built with ❤️ using Python, Flask & scikit-learn &nbsp;|&nbsp; <strong>SentimentIQ</strong></p>
+  </footer>
+
+  <!-- ════════════════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════════════ -->
+  <script>
+    // ── Tab switching ──────────────────────────────────────
+    function showTab(name) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      event.target.classList.add("active");
+    }
+
+    // ── Sentiment color map ────────────────────────────────
+    const COLORS = {
+      positive: { bg: "#43E97B", text: "#fff", emoji: "😊" },
+      negative: { bg: "#FF6584", text: "#fff", emoji: "😞" },
+      neutral:  { bg: "#6C63FF", text: "#fff", emoji: "😐" }
+    };
+
+    // ── Analyze single review ──────────────────────────────
+    async function analyzeReview() {
+      const review = document.getElementById("review-input").value.trim();
+      const resultBox = document.getElementById("analyze-result");
+      const errorBox  = document.getElementById("analyze-error");
+
+      resultBox.classList.add("hidden");
+      errorBox.classList.add("hidden");
+
+      if (!review) {
+        showError("analyze-error", "Please enter a review first.");
+        return;
+      }
+
+      const btn = document.querySelector("#tab-analyze .btn-primary");
+      btn.textContent = "Analyzing...";
+      btn.disabled = true;
+
+      try {
+        const res  = await fetch("/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ review })
+        });
+        const data = await res.json();
+
+        if (data.error) { showError("analyze-error", data.error); return; }
+
+        const c = COLORS[data.prediction];
+        document.getElementById("prediction-label").innerHTML =
+          `<span style="background:${c.bg}">${c.emoji} ${data.prediction.toUpperCase()}</span>`;
+
+        let barsHTML = "";
+        for (const [cls, prob] of Object.entries(data.probabilities)) {
+          const col = COLORS[cls];
+          barsHTML += `
+            <div class="bar-row">
+              <span class="bar-label">${col.emoji} ${cls}</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${prob}%;background:${col.bg}"></div>
+              </div>
+              <span class="bar-pct">${prob}%</span>
+            </div>`;
+        }
+        document.getElementById("prob-bars").innerHTML = barsHTML;
+        resultBox.classList.remove("hidden");
+
+      } catch(e) {
+        showError("analyze-error", "Something went wrong. Is Flask running?");
+      } finally {
+        btn.textContent = "Analyze Sentiment";
+        btn.disabled = false;
+      }
+    }
+
+    // ── Upload CSV ─────────────────────────────────────────
+    async function uploadCSV() {
+      const fileInput = document.getElementById("csv-file");
+      const errorBox  = document.getElementById("upload-error");
+      const resultDiv = document.getElementById("upload-result");
+
+      errorBox.classList.add("hidden");
+      resultDiv.classList.add("hidden");
+
+      if (!fileInput.files[0]) {
+        showError("upload-error", "Please select a CSV file first.");
+        return;
+      }
+
+      const btn = document.querySelector("#tab-upload .btn-primary");
+      btn.textContent = "Analyzing...";
+      btn.disabled = true;
+
+      const fd = new FormData();
+      fd.append("file", fileInput.files[0]);
+
+      try {
+        const res  = await fetch("/upload", { method: "POST", body: fd });
+        const data = await res.json();
+        if (data.error) { showError("upload-error", data.error); return; }
+        renderResults("upload", data);
+      } catch(e) {
+        showError("upload-error", "Something went wrong.");
+      } finally {
+        btn.textContent = "Analyze Dataset";
+        btn.disabled = false;
+      }
+    }
+
+    // ── Search CSV ─────────────────────────────────────────
+    async function searchCSV() {
+      const fileInput = document.getElementById("search-file");
+      const keyword   = document.getElementById("search-keyword").value.trim();
+      const errorBox  = document.getElementById("search-error");
+      const resultDiv = document.getElementById("search-result");
+
+      errorBox.classList.add("hidden");
+      resultDiv.classList.add("hidden");
+
+      if (!fileInput.files[0]) { showError("search-error", "Please upload a CSV file."); return; }
+      if (!keyword)             { showError("search-error", "Please enter a keyword."); return; }
+
+      const btn = document.querySelector("#tab-search .btn-primary");
+      btn.textContent = "Searching...";
+      btn.disabled = true;
+
+      const fd = new FormData();
+      fd.append("file", fileInput.files[0]);
+      fd.append("keyword", keyword);
+
+      try {
+        const res  = await fetch("/search", { method: "POST", body: fd });
+        const data = await res.json();
+        if (data.error) { showError("search-error", data.error); return; }
+        renderResults("search", data);
+      } catch(e) {
+        showError("search-error", "Something went wrong.");
+      } finally {
+        btn.textContent = "Search & Analyze";
+        btn.disabled = false;
+      }
+    }
+
+    // ── Render results (shared by upload + search) ─────────
+    function renderResults(prefix, data) {
+      // Stats
+      document.getElementById(prefix + "-stats").innerHTML = `
+        <div class="stat-card" style="border-color:#43E97B">
+          <div class="stat-num" style="color:#43E97B">${data.counts.positive}</div>
+          <div class="stat-label">😊 Positive</div>
+          <div class="stat-pct">${data.percentages.positive}%</div>
+        </div>
+        <div class="stat-card" style="border-color:#FF6584">
+          <div class="stat-num" style="color:#FF6584">${data.counts.negative}</div>
+          <div class="stat-label">😞 Negative</div>
+          <div class="stat-pct">${data.percentages.negative}%</div>
+        </div>
+        <div class="stat-card" style="border-color:#6C63FF">
+          <div class="stat-num" style="color:#6C63FF">${data.counts.neutral}</div>
+          <div class="stat-label">😐 Neutral</div>
+          <div class="stat-pct">${data.percentages.neutral}%</div>
+        </div>
+        <div class="stat-card total-card">
+          <div class="stat-num">${data.total}</div>
+          <div class="stat-label">Total Reviews</div>
+        </div>`;
+
+      // Charts
+      document.getElementById(prefix + "-charts").innerHTML = `
+        <img src="data:image/png;base64,${data.pie_chart}" alt="Pie Chart"/>
+        <img src="data:image/png;base64,${data.bar_chart}" alt="Bar Chart"/>`;
+
+      // Table
+      let rows = data.predictions.map(p => {
+        const c = COLORS[p.prediction];
+        return `<tr>
+          <td class="review-cell">${p.review}</td>
+          <td><span class="badge" style="background:${c.bg}">${c.emoji} ${p.prediction}</span></td>
+          <td>${p.probabilities.positive}%</td>
+          <td>${p.probabilities.negative}%</td>
+          <td>${p.probabilities.neutral}%</td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById(prefix + "-table").innerHTML = `
+        <h3>Sample Predictions (first 20)</h3>
+        <table>
+          <thead><tr>
+            <th>Review</th><th>Prediction</th>
+            <th>😊 Pos%</th><th>😞 Neg%</th><th>😐 Neu%</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+
+      document.getElementById(prefix + "-result").classList.remove("hidden");
+    }
+
+    // ── Show error ─────────────────────────────────────────
+    function showError(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = "⚠️ " + msg;
+      el.classList.remove("hidden");
+    }
+
+    // ── Enter key on analyze ───────────────────────────────
+    document.addEventListener("keydown", e => {
+      if (e.key === "Enter" && e.ctrlKey) analyzeReview();
+    });
+  </script>
+</body>
+</html>
